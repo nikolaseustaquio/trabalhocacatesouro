@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caça ao Tesouro Gamer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .badge {
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .badge-final {
+      background-color: #22c55e;
+      color: #0f172a;
+    }
+    h2 { margin-top: 0; color: #38bdf8; }
+    .box {
+      background-color: #0f172a;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      border-left: 4px solid #a855f7;
+      line-height: 1.5;
+    }
+    .pista { border-left-color: #22c55e; }
+    strong { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="card" id="conteudo">
+    <span class="badge" id="etapa-badge">Carregando...</span>
+    <h2 id="jogo-titulo"></h2>
+    
+    <div class="box">
+      <strong>💡 Você sabia? (Guarde essa info!)</strong>
+      <span id="curiosidade-texto"></span>
+    </div>
+
+    <div class="box pista">
+      <strong>🧭 Próxima Pista:</strong>
+      <span id="pista-texto"></span>
+    </div>
+  </div>
+
+  <script>
+    const etapas = {
+      "1": {
+        badge: "INÍCIO — QR CODE 1 DE 5",
+        jogo: "Super Mario",
+        curiosidade: "Antes de se tornar encanador, o Mario tinha outra profissão no seu primeiro jogo: ele era carpinteiro! Além disso, ele usa boné e bigode porque na época era muito difícil desenhar cabelo e boca na tela.",
+        pista: "Não precisa ir tão longe para achar a direção: Procure nas pilastras que seguram este chão!"
+      },
+      "2": {
+        badge: "ETAPA 2 DE 5",
+        jogo: "Pac-Man (Come-Come)",
+        curiosidade: "O criador do Pac-Man teve a ideia do formato do personagem enquanto comia uma pizza: quando ele tirou a primeira fatia, olhou para a pizza e viu o desenho perfeito do bonequinho.",
+        pista: "Saia daqui e olhe em frente, perto de onde bate a fome: Nas barras do corrimão, o próximo código se esconde!"
+      },
+      "3": {
+        badge: "ETAPA 3 DE 5",
+        jogo: "Minecraft",
+        curiosidade: "O famoso monstro verde que explode no Minecraft (o Creeper) foi criado sem querer: o criador estava tentando desenhar um porco, mas errou as medidas e acabou gostando do resultado.",
+        pista: "Quando a vontade aperta, é pra lá que você vai correr: na pilastra de madeira em frente ao banheiro, o código vai aparecer!"
+      },
+      "4": {
+        badge: "ETAPA 4 DE 5",
+        jogo: "Free Fire",
+        curiosidade: "No Free Fire, os jogadores podem levar animais de estimação (pets) para as partidas que ajudam durante o jogo, como cachorros, gatos, águias e até um pinguim.",
+        pista: "Quase no fim do desafio, siga rumo à entrada do refeitório: procure na plantinha do meio para encontrar o último tesouro!"
+      },
+      "5": {
+        badge: "CHEGADA — QR CODE 5 DE 5",
+        jogo: "GTA (Grand Theft Auto)",
+        curiosidade: "A cidade mais famosa do GTA, Los Santos, foi inspirada na cidade real de Los Angeles, nos Estados Unidos, copiando até a calçada da fama e o letreiro de Hollywood.",
+        pista: "Missão concluída! Volte agora até a nossa equipe na base para responder à pergunta final!"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("p") || "1";
+    const dados = etapas[p] || etapas["1"];
+
+    const badgeEl = document.getElementById("etapa-badge");
+    badgeEl.innerText = dados.badge;
+    if (p === "5") badgeEl.classList.add("badge-final");
+
+    document.getElementById("jogo-titulo").innerText = dados.jogo;
+    document.getElementById("curiosidade-texto").innerText = dados.curiosidade;
+    document.getElementById("pista-texto").innerText = dados.pista;
+  </script>
+</body>
+</html>
